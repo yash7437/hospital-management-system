@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Manage Availability</h2>
+<p class="text-muted mb-4">
+    <strong>Week of {{ week_start }} - {{ week_end }}</strong><br>
+    Select your available time slots for the next 7 days
+</p>
+
+<form method="POST">
+    <div class="row">
+        {% for day_info in days_with_dates %}
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6>{{ day_info.name }} - {{ day_info.date }}</h6>
+                </div>
+                <div class="card-body">
+                    {% set time_slots = [
+                        ('10:00', '10:00 - 11:00'),
+                        ('11:00', '11:00 - 12:00'),
+                        ('12:00', '12:00 - 13:00'),
+                        ('15:00', '15:00 - 16:00'),
+                        ('16:00', '16:00 - 17:00'),
+                        ('17:00', '17:00 - 18:00')
+                    ] %}
+                    
+                    {% for time_value, time_label in time_slots %}
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" 
+                               name="slots_{{ day_info.index }}" 
+                               value="{{ time_value }}" 
+                               id="slot_{{ day_info.index }}_{{ time_value }}"
+                               {% if time_value in day_info.selected_slots %}checked{% endif %}>
+                        <label class="form-check-label" for="slot_{{ day_info.index }}_{{ time_value }}">
+                            {{ time_label }}
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Update Availability</button>
+        <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+</form>
+{% endblock %}

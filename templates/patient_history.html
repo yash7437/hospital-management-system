@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Patient History - {{ patient.user.name }}</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Patient Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Name:</strong> {{ patient.user.name }}</p>
+                <p><strong>Age:</strong> {{ patient.age }}</p>
+                <p><strong>Gender:</strong> {{ patient.gender }}</p>
+                <p><strong>Phone:</strong> {{ patient.user.phone }}</p>
+                <p><strong>Emergency Contact:</strong> {{ patient.emergency_contact }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Appointment History with Dr. {{ doctor.user.name }}</h5>
+            </div>
+            <div class="card-body">
+                {% if appointments %}
+                    {% for appointment in appointments %}
+                    <div class="border-bottom pb-3 mb-3">
+                        <div class="d-flex justify-content-between">
+                            <h6>{{ appointment.appointment_date }} - {{ appointment.appointment_time }}</h6>
+                            <span class="badge bg-{{ 'success' if appointment.status == 'Completed' else 'primary' if appointment.status == 'Booked' else 'secondary' }}">
+                                {{ appointment.status }}
+                            </span>
+                        </div>
+                        
+                        {% if appointment.status == 'Completed' and appointment.treatment %}
+                            <div class="mt-2">
+                                <strong>Diagnosis:</strong>
+                                <p>{{ appointment.treatment[0].diagnosis }}</p>
+                                
+                                {% if appointment.treatment[0].prescription %}
+                                <strong>Prescription:</strong>
+                                <p>{{ appointment.treatment[0].prescription }}</p>
+                                {% endif %}
+                                
+                                {% if appointment.treatment[0].notes %}
+                                <strong>Notes:</strong>
+                                <p>{{ appointment.treatment[0].notes }}</p>
+                                {% endif %}
+                            </div>
+                        {% elif appointment.status == 'Booked' %}
+                            <p class="text-muted">Upcoming appointment</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No appointment history with this patient</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+{% endblock %}

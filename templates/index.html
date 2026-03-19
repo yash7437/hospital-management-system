@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Ekya Hospitals - Leading Healthcare Provider{% endblock %}
+{% block breadcrumb %}Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="page-header text-center">
+    <div class="container">
+        <h1 class="display-4 text-hospital mb-3">
+            <i class="fas fa-heartbeat me-3"></i>
+            Welcome to Ekya Hospitals
+        </h1>
+        <p class="lead text-muted">Providing world-class healthcare with compassion and excellence</p>
+        <p class="text-muted">Your health is our priority. Experience advanced medical care with a personal touch.</p>
+    </div>
+</div>
+
+{% if not session.user_id %}
+<!-- Services for Visitors -->
+<div class="row mb-5">
+    <div class="col-md-4 mb-4">
+        <div class="card card-hospital h-100 hover-card">
+            <div class="card-body text-center">
+                <i class="fas fa-user-injured fa-3x text-hospital mb-3"></i>
+                <h5 class="card-title">New Patient?</h5>
+                <p class="card-text">Join our healthcare family. Register to book appointments and access your medical records.</p>
+                <a href="{{ url_for('register') }}" class="btn btn-hospital">
+                    <i class="fas fa-user-plus me-2"></i>Register Now
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card card-hospital h-100 hover-card">
+            <div class="card-body text-center">
+                <i class="fas fa-calendar-check fa-3x text-hospital mb-3"></i>
+                <h5 class="card-title">Existing Patient?</h5>
+                <p class="card-text">Access your patient portal to view appointments, medical history, and book new consultations.</p>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-sign-in-alt me-2"></i>Patient Login
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card card-hospital h-100 hover-card">
+            <div class="card-body text-center">
+                <i class="fas fa-user-md fa-3x text-hospital mb-3"></i>
+                <h5 class="card-title">Medical Staff</h5>
+                <p class="card-text">Healthcare professionals can access their dedicated portal for patient management and scheduling.</p>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-stethoscope me-2"></i>Staff Login
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hospital Features -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h3 class="text-center text-hospital mb-4">
+            <i class="fas fa-star me-2"></i>Why Choose Ekya Hospitals?
+        </h3>
+    </div>
+    <div class="col-md-3 text-center mb-3">
+        <i class="fas fa-clock fa-2x text-hospital mb-2"></i>
+        <h6>24/7 Emergency Care</h6>
+        <small class="text-muted">Round-the-clock emergency services</small>
+    </div>
+    <div class="col-md-3 text-center mb-3">
+        <i class="fas fa-microscope fa-2x text-hospital mb-2"></i>
+        <h6>Advanced Technology</h6>
+        <small class="text-muted">State-of-the-art medical equipment</small>
+    </div>
+    <div class="col-md-3 text-center mb-3">
+        <i class="fas fa-users fa-2x text-hospital mb-2"></i>
+        <h6>Expert Doctors</h6>
+        <small class="text-muted">Experienced medical professionals</small>
+    </div>
+    <div class="col-md-3 text-center mb-3">
+        <i class="fas fa-heart fa-2x text-hospital mb-2"></i>
+        <h6>Compassionate Care</h6>
+        <small class="text-muted">Patient-centered approach</small>
+    </div>
+</div>
+
+{% else %}
+<!-- Logged in user portal access -->
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <div class="card card-hospital">
+            <div class="card-body">
+                <i class="fas fa-tachometer-alt fa-3x text-hospital mb-3"></i>
+                <h5>Access Your Portal</h5>
+                <p class="text-muted">Continue to your personalized dashboard</p>
+                {% if session.role == 'admin' %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-hospital btn-lg">
+                        <i class="fas fa-cogs me-2"></i>Admin Portal
+                    </a>
+                {% elif session.role == 'doctor' %}
+                    <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-hospital btn-lg">
+                        <i class="fas fa-user-md me-2"></i>Doctor Portal
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('patient_dashboard') }}" class="btn btn-hospital btn-lg">
+                        <i class="fas fa-user-injured me-2"></i>Patient Portal
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Emergency Contact -->
+<div class="alert alert-danger text-center mt-5">
+    <h5><i class="fas fa-exclamation-triangle me-2"></i>Medical Emergency?</h5>
+    <p class="mb-2">Call our 24/7 Emergency Hotline: <strong>+91-9876543210</strong></p>
+    <small>For life-threatening emergencies, call 108 (Ambulance) immediately</small>
+</div>
+{% endblock %}

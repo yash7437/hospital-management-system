@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Doctor Dashboard</h2>
+<p class="lead">Welcome, Dr. {{ doctor.user.name }}</p>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Profile Information</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+                <p><strong>Department:</strong> {{ doctor.department.name }}</p>
+                <p><strong>Experience:</strong> {{ doctor.experience or 'Not specified' }} years</p>
+                <div class="mt-3">
+                    <a href="{{ url_for('manage_availability') }}" class="btn btn-primary">Manage Availability</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Quick Stats</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Upcoming Appointments:</strong> {{ upcoming_appointments|length }}</p>
+                <p><strong>Total Patients:</strong> {{ assigned_patients|length }}</p>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5>My Patients</h5>
+            </div>
+            <div class="card-body">
+                {% if assigned_patients %}
+                    {% for patient in assigned_patients[:5] %}
+                    <div class="border-bottom pb-2 mb-2">
+                        <strong>{{ patient.user.name }}</strong><br>
+                        <small>Age: {{ patient.age }}, {{ patient.gender }}</small><br>
+                        <small>Phone: {{ patient.user.phone }}</small>
+                        <a href="{{ url_for('patient_history', patient_id=patient.id) }}" class="btn btn-sm btn-outline-info ms-2">View History</a>
+                    </div>
+                    {% endfor %}
+                    {% if assigned_patients|length > 5 %}
+                    <small class="text-muted">... and {{ assigned_patients|length - 5 }} more patients</small>
+                    {% endif %}
+                {% else %}
+                    <p class="text-muted">No patients assigned yet</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>Upcoming Appointments</h5>
+    </div>
+    <div class="card-body">
+        {% if upcoming_appointments %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in upcoming_appointments %}
+                        <tr>
+                            <td>{{ appointment.patient.user.name }}</td>
+                            <td>{{ appointment.appointment_date }}</td>
+                            <td>{{ appointment.appointment_time }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if appointment.status == 'Completed' else 'primary' if appointment.status == 'Booked' else 'secondary' }}">
+                                    {{ appointment.status }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if appointment.status == 'Booked' %}
+                                    <a href="{{ url_for('complete_appointment', appointment_id=appointment.id) }}" class="btn btn-sm btn-success">Complete</a>
+                                    <a href="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}" class="btn btn-sm btn-danger">Cancel</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted">No upcoming appointments</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

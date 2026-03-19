@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4>Book Appointment with Dr. {{ doctor.user.name }}</h4>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+                    <p><strong>Department:</strong> {{ doctor.department.name }}</p>
+                </div>
+                
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="appointment_date" class="form-label">Appointment Date</label>
+                        <input type="date" class="form-control" id="appointment_date" name="appointment_date" 
+                               min="{{ min_date }}" max="{{ max_date }}" required>
+                        <small class="text-muted">You can book appointments for the next 7 days</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="appointment_time" class="form-label">Appointment Time</label>
+                        <select class="form-control" id="appointment_time" name="appointment_time" required>
+                            <option value="">Select Time</option>
+                            {% for slot_value, slot_label in default_slots %}
+                            <option value="{{ slot_value }}">{{ slot_label }}</option>
+                            {% endfor %}
+                        </select>
+                        <small class="text-muted">Available slots: 10:00-13:00, 15:00-18:00</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="notes" class="form-label">Notes (Optional)</label>
+                        <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Any specific concerns or notes..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Book Appointment</button>
+                    <a href="{{ url_for('patient_dashboard') }}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Set minimum date to today
+let today = new Date();
+document.getElementById('date').min = today.toISOString().split('T')[0];
+// Set maximum date to 7 days from now
+let maxDate = new Date();
+maxDate.setDate(maxDate.getDate() + 7);
+document.getElementById('date').max = maxDate.toISOString().split('T')[0];
+
+// Doctor availability data
+const availability = {{ availability|tojson }};
+const defaultSlots = {{ default_slots|tojson }};
+
+// Update time slots based on selected date
+document.getElementById('date').addEventListener('change', function() {
+    const selectedDate = new Date(this.value);
+    const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+    const dayKey = dayNames[selectedDate.getDay()];
+    
+    const timeSelect = document.getElementById('time');
+    timeSelect.innerHTML = '<option value="">Select Time</option>';
+    
+    // Get available slots for the day
+    let daySlots = availability[dayKey] || defaultSlots;
+    
+    // Time slot labels with ranges
+    const timeLabels = {
+        '10:00': '10:00 AM - 11:00 AM',
+        '11:00': '11:00 AM - 12:00 PM', 
+        '12:00': '12:00 PM - 1:00 PM',
+        '14:00': '2:00 PM - 3:00 PM',
+        '15:00': '3:00 PM - 4:00 PM',
+        '16:00': '4:00 PM - 5:00 PM'
+    };
+    
+    // Add available slots
+    daySlots.forEach(slot => {
+        const option = document.createElement('option');
+        option.value = slot;
+        option.textContent = timeLabels[slot] || slot;
+        timeSelect.appendChild(option);
+    });
+});
+</script>
+{% endblock %}

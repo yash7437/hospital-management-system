@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Profile - Ekya Hospitals{% endblock %}
+
+{% block content %}
+<h2><strong>Welcome {{ patient.user.name }}</strong></h2>
+<p class="lead text-muted">Your health dashboard and appointment management</p>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Available Departments</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for department in departments %}
+                    <div class="col-md-6 mb-3">
+                        {% if department.doctors|length > 0 %}
+                        <a href="{{ url_for('search_doctors', department_id=department.id) }}" class="text-decoration-none">
+                            <div class="card border-primary h-100 hover-card">
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ department.name }}</h6>
+                                    <p class="card-text small">{{ department.description }}</p>
+                                    <small class="text-success">{{ department.doctors|length }} doctors available</small>
+                                </div>
+                            </div>
+                        </a>
+                        {% else %}
+                        <div class="card border-secondary h-100">
+                            <div class="card-body">
+                                <h6 class="card-title text-muted">{{ department.name }}</h6>
+                                <p class="card-text small text-muted">{{ department.description }}</p>
+                                <small class="text-muted">No doctors available</small>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Profile</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Age:</strong> {{ patient.age }}</p>
+                <p><strong>Gender:</strong> {{ patient.gender }}</p>
+                <p><strong>Phone:</strong> {{ patient.user.phone }}</p>
+                <p><strong>Emergency Contact:</strong> {{ patient.emergency_contact }}</p>
+                <a href="{{ url_for('edit_profile') }}" class="btn btn-sm btn-outline-primary">Edit Profile</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Available Doctors</h5>
+            </div>
+            <div class="card-body">
+                {% for doctor in available_doctors %}
+                <div class="border-bottom pb-2 mb-2">
+                    <h6>Dr. {{ doctor.user.name }}</h6>
+                    <p class="mb-1"><strong>{{ doctor.specialization }}</strong></p>
+                    <p class="mb-1 small">{{ doctor.department.name }}</p>
+                    <a href="{{ url_for('book_appointment', doctor_id=doctor.id) }}" class="btn btn-sm btn-primary">Book Appointment</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>My Appointments</h5>
+            </div>
+            <div class="card-body">
+                {% if my_appointments %}
+                    {% for appointment in my_appointments[:5] %}
+                    <div class="border-bottom pb-2 mb-2">
+                        <strong>Dr. {{ appointment.doctor.user.name }}</strong><br>
+                        <small>{{ appointment.appointment_date }} {{ appointment.appointment_time }}</small><br>
+                        <span class="badge bg-{{ 'success' if appointment.status == 'Completed' else 'primary' if appointment.status == 'Booked' else 'secondary' }}">
+                            {{ appointment.status }}
+                        </span>
+                        {% if appointment.status == 'Booked' %}
+                            <a href="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}" class="btn btn-sm btn-outline-danger ms-2">Cancel</a>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No appointments yet</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        {% if completed_appointments %}
+        <div class="card mt-3">
+            <div class="card-header">
+                <h5>Treatment History</h5>
+            </div>
+            <div class="card-body">
+                {% for appointment in completed_appointments[:3] %}
+                <div class="border-bottom pb-2 mb-2">
+                    <strong>Dr. {{ appointment.doctor.user.name }}</strong><br>
+                    <small>{{ appointment.appointment_date }} - {{ appointment.doctor.specialization }}</small><br>
+                    {% if appointment.treatment %}
+                        <small class="text-success">Diagnosis: {{ appointment.treatment[0].diagnosis[:50] }}...</small><br>
+                        {% if appointment.treatment[0].prescription %}
+                        <small class="text-info">Prescription: {{ appointment.treatment[0].prescription[:30] }}...</small>
+                        {% endif %}
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

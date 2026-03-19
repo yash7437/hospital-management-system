@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4>Patient Details</h4>
+            </div>
+            <div class="card-body">
+                <p><strong>Name:</strong> {{ patient.user.name }}</p>
+                <p><strong>Username:</strong> {{ patient.user.username }}</p>
+                <p><strong>Email:</strong> {{ patient.user.email }}</p>
+                <p><strong>Phone:</strong> {{ patient.user.phone }}</p>
+                <p><strong>Age:</strong> {{ patient.age }}</p>
+                <p><strong>Gender:</strong> {{ patient.gender }}</p>
+                <p><strong>Address:</strong> {{ patient.address }}</p>
+                <p><strong>Emergency Contact:</strong> {{ patient.emergency_contact }}</p>
+                <p><strong>Registered:</strong> {{ patient.user.created_at.strftime('%Y-%m-%d') }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Appointment History</h5>
+            </div>
+            <div class="card-body">
+                {% if appointments %}
+                    {% for appointment in appointments %}
+                    <div class="border-bottom pb-2 mb-2">
+                        <strong>Dr. {{ appointment.doctor.user.name }}</strong><br>
+                        <small>{{ appointment.appointment_date }} {{ appointment.appointment_time }}</small><br>
+                        <span class="badge bg-{{ 'success' if appointment.status == 'Completed' else 'primary' if appointment.status == 'Booked' else 'secondary' }}">
+                            {{ appointment.status }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted">No appointments</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="{{ url_for('search_patients') }}" class="btn btn-secondary">Back to Search</a>
+</div>
+{% endblock %}

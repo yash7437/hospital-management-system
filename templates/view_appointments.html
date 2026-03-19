@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>All Appointments</h2>
+
+<div class="card">
+    <div class="card-body">
+        {% if appointments %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                        <tr>
+                            <td>{{ appointment.id }}</td>
+                            <td>{{ appointment.patient.user.name }}</td>
+                            <td>Dr. {{ appointment.doctor.user.name }}</td>
+                            <td>{{ appointment.appointment_date }}</td>
+                            <td>{{ appointment.appointment_time }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if appointment.status == 'Completed' else 'primary' if appointment.status == 'Booked' else 'secondary' }}">
+                                    {{ appointment.status }}
+                                </span>
+                            </td>
+                            <td>{{ appointment.created_at.strftime('%Y-%m-%d') }}</td>
+                            <td>
+                                {% if appointment.status == 'Completed' and appointment.treatment %}
+                                    <button class="btn btn-sm btn-outline-info" data-bs-toggle="modal" data-bs-target="#treatment{{ appointment.id }}">View Treatment</button>
+                                {% elif appointment.status == 'Booked' %}
+                                    <a href="{{ url_for('cancel_appointment_admin', appointment_id=appointment.id) }}" class="btn btn-sm btn-outline-danger">Cancel</a>
+                                {% else %}
+                                    <small class="text-muted">No actions</small>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted">No appointments found</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Treatment Modals -->
+{% for appointment in appointments %}
+    {% if appointment.status == 'Completed' and appointment.treatment %}
+    <div class="modal fade" id="treatment{{ appointment.id }}" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Treatment Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Patient:</strong> {{ appointment.patient.user.name }}</p>
+                    <p><strong>Doctor:</strong> Dr. {{ appointment.doctor.user.name }}</p>
+                    <p><strong>Date:</strong> {{ appointment.appointment_date }}</p>
+                    <hr>
+                    <p><strong>Diagnosis:</strong></p>
+                    <p>{{ appointment.treatment[0].diagnosis }}</p>
+                    <p><strong>Prescription:</strong></p>
+                    <p>{{ appointment.treatment[0].prescription or 'None' }}</p>
+                    {% if appointment.treatment[0].notes %}
+                    <p><strong>Notes:</strong></p>
+                    <p>{{ appointment.treatment[0].notes }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+{% endfor %}
+{% endblock %}
