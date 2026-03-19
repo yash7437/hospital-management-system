@@ -26,14 +26,14 @@ def populate_indian_database():
         
         # Create 8 Indian doctors
         doctors_data = [
-            {"name": "Rajesh Sharma", "username": "dr_rajesh", "email": "rajesh@ekyahospital.in", "specialization": "Cardiology", "experience": 15, "dept": "Cardiology"},
-            {"name": "Priya Patel", "username": "dr_priya", "email": "priya@ekyahospital.in", "specialization": "Neurology", "experience": 12, "dept": "Neurology"},
-            {"name": "Amit Kumar", "username": "dr_amit", "email": "amit@ekyahospital.in", "specialization": "Pediatrics", "experience": 18, "dept": "Pediatrics"},
-            {"name": "Sunita Reddy", "username": "dr_sunita", "email": "sunita@ekyahospital.in", "specialization": "Orthopedics", "experience": 14, "dept": "Orthopedics"},
-            {"name": "Vikram Singh", "username": "dr_vikram", "email": "vikram@ekyahospital.in", "specialization": "General Medicine", "experience": 10, "dept": "General Medicine"},
-            {"name": "Kavitha Nair", "username": "dr_kavitha", "email": "kavitha@ekyahospital.in", "specialization": "Cardiology", "experience": 22, "dept": "Cardiology"},
-            {"name": "Arjun Gupta", "username": "dr_arjun", "email": "arjun@ekyahospital.in", "specialization": "Neurology", "experience": 16, "dept": "Neurology"},
-            {"name": "Meera Joshi", "username": "dr_meera", "email": "meera@ekyahospital.in", "specialization": "Pediatrics", "experience": 11, "dept": "Pediatrics"}
+            {"name": "Rajesh Sharma", "username": "dr_rajesh", "email": "rajesh@curewellhospital.in", "specialization": "Cardiology", "experience": 15, "dept": "Cardiology"},
+            {"name": "Priya Patel", "username": "dr_priya", "email": "priya@curewellhospital.in", "specialization": "Neurology", "experience": 12, "dept": "Neurology"},
+            {"name": "Amit Kumar", "username": "dr_amit", "email": "amit@curewellhospital.in", "specialization": "Pediatrics", "experience": 18, "dept": "Pediatrics"},
+            {"name": "Sunita Reddy", "username": "dr_sunita", "email": "sunita@curewellhospital.in", "specialization": "Orthopedics", "experience": 14, "dept": "Orthopedics"},
+            {"name": "Vikram Singh", "username": "dr_vikram", "email": "vikram@curewellhospital.in", "specialization": "General Medicine", "experience": 10, "dept": "General Medicine"},
+            {"name": "Kavitha Nair", "username": "dr_kavitha", "email": "kavitha@curewellhospital.in", "specialization": "Cardiology", "experience": 22, "dept": "Cardiology"},
+            {"name": "Arjun Gupta", "username": "dr_arjun", "email": "arjun@curewellhospital.in", "specialization": "Neurology", "experience": 16, "dept": "Neurology"},
+            {"name": "Meera Joshi", "username": "dr_meera", "email": "meera@curewellhospital.in", "specialization": "Pediatrics", "experience": 11, "dept": "Pediatrics"}
         ]
         
         created_doctors = []
@@ -196,7 +196,7 @@ def populate_indian_database():
         print("   Admin: username='admin', password='admin123'")
         print("   Doctors: username='dr_[name]', password='doctor123'")
         print("   Patients: username='[firstname_lastname]', password='patient123'")
-        print("🏥 Hospital: Ekya Hospitals - Indian Healthcare System")
+        print("🏥 Hospital: CureWell Hospitals - Indian Healthcare System")
 
 if __name__ == "__main__":
     populate_indian_database()

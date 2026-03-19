@@ -1,4 +1,4 @@
-# 🇮🇳 Ekya Hospitals - Indian Data Summary
+# 🇮🇳 CureWell Hospitals - Indian Data Summary
 
 ## Quick Stats
 - **8 Indian Doctors** with authentic Indian names
@@ -25,7 +25,7 @@
 - ✅ Indian names and surnames
 - ✅ Indian cities (Mumbai, Bangalore, Chennai, Delhi, etc.)
 - ✅ Indian phone numbers (+91-XXXXX-XXXXX)
-- ✅ Indian email domains (@ekyahospital.in for doctors)
+- ✅ Indian email domains (@curewellhospital.in for doctors)
 - ✅ Indian medical contexts (diabetes, hypertension, monsoon fever)
 - ✅ Indian prescriptions (Paracetamol, Omeprazole, etc.)
 - ✅ Indian working hours (10:00-13:00, 15:00-18:00)

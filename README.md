@@ -1,63 +1,59 @@
-# 🏥 Ekya Hospitals - Hospital Management System
+# CureWell Hospitals — Hospital Management System
 
-A simple, clean Hospital Management System built with Flask following MVC architecture principles.
+A full-stack Hospital Management System built with Python Flask, following the MVC architecture pattern. The application supports three user roles — Admin, Doctor, and Patient — each with dedicated dashboards and workflows.
 
-## 🚀 Quick Start
+## Tech Stack
+
+- **Backend:** Flask, SQLAlchemy, SQLite
+- **Frontend:** Jinja2 templates, Bootstrap 5
+- **Auth:** Session-based with role-based access control
+
+## Features
+
+- **Admin Portal** — Add/edit/remove doctors, view all appointments, search patients
+- **Doctor Portal** — View today's & upcoming appointments, manage weekly availability, complete appointments with diagnosis & prescription, view patient history
+- **Patient Portal** — Register, search doctors by name/department, book appointments (7-day window with conflict detection), edit profile, cancel appointments
+- **Appointment Workflow** — Book → Complete (with treatment record) or Cancel
+- **Sample Data** — Indian healthcare context with realistic doctors, patients, and medical records
+
+## Getting Started
 
 ```bash
-# Install dependencies
 pip install -r requirements.txt
-
-# Populate with Indian data
-python populate_indian_data.py
-
-# Start the application
+python populate_indian_data.py   # optional: seed with sample data
 python app.py
 ```
 
-**Access:** http://localhost:5000
+Open http://localhost:5000
 
-## 🔑 Login Credentials
+## Default Credentials
 
-- **Admin**: `admin` / `admin123`
-- **Doctors**: `dr_[name]` / `doctor123` (e.g., `dr_rajesh`)
-- **Patients**: `[firstname_lastname]` / `patient123` (e.g., `rahul_a`)
+| Role    | Username     | Password     |
+|---------|-------------|-------------|
+| Admin   | `admin`     | `admin123`  |
+| Doctor  | `dr_rajesh` | `doctor123` |
+| Patient | `rahul_a`   | `patient123`|
 
-## 🏗️ MVC Architecture
-
-**Simple, clean separation:**
-
-- **Models** (`models.py`): Database entities and relationships
-- **Views** (`templates/`): HTML templates with Jinja2
-- **Controllers** (`app.py`): Route handlers and business logic
-
-## 📊 Features
-
-- ✅ **Role-based Authentication** (Admin, Doctor, Patient)
-- ✅ **Appointment Management** with conflict prevention
-- ✅ **Doctor Management** and search functionality
-- ✅ **Patient Registration** and profile management
-- ✅ **Indian Healthcare Context** (names, cities, prescriptions)
-- ✅ **Responsive UI** with Bootstrap 5
-
-## 🇮🇳 Indian Data
-
-- 8 Indian doctors across 5 departments
-- 25 patients from 20+ Indian cities
-- Indian phone numbers, addresses, and medical contexts
-- Realistic appointment scheduling and medical records
-
-## 📁 Project Structure
+## Project Structure
 
 ```
-hospital_management_system_v2/
-├── app.py                      # Main application (Controllers)
-├── models.py                   # Database models (Models)
-├── templates/                  # HTML templates (Views)
-├── static/                     # CSS, JS, images
-├── populate_indian_data.py     # Data population script
-├── requirements.txt            # Dependencies
-└── README.md                   # Documentation
+├── app.py                    # Routes and business logic (Controller)
+├── models.py                 # SQLAlchemy models (Model)
+├── templates/                # Jinja2 HTML templates (View)
+│   ├── base.html             # Layout template
+│   ├── admin_dashboard.html
+│   ├── doctor_dashboard.html
+│   ├── patient_dashboard.html
+│   └── ...                   # 16 more templates
+├── static/                   # CSS, JS, images
+├── populate_indian_data.py   # Sample data seeder
+└── requirements.txt
 ```
 
-**Clean, simple, and functional!**
+## Architecture
+
+The app follows MVC separation:
+
+- **Model** (`models.py`) — 6 entities: User, Department, Doctor, Patient, Appointment, Treatment
+- **View** (`templates/`) — 19 Jinja2 templates with Bootstrap 5
+- **Controller** (`app.py`) — 22 route handlers with a custom `login_required` decorator for role-based access
